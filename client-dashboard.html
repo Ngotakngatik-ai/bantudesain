@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Klien — Bantu Desain</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary: #1E6B2E;
+            --primary-dark: #143d1e;
+            --primary-light: #4FA065;
+            --accent: #FFBA00;
+            --accent-light: #FFF4C2;
+            --white: #fff;
+            --off-white: #f7faf7;
+            --gray-50: #f0f4f0;
+            --gray-100: #dde7de;
+            --gray-300: #a8c0aa;
+            --gray-500: #5a7a5c;
+            --gray-700: #2d4a2f;
+            --black: #111a13;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--off-white);
+            color: var(--black);
+            display: flex;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 240px;
+            flex-shrink: 0;
+            background: var(--primary-dark);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 50;
+        }
+
+        .sidebar-logo {
+            padding: 24px 24px 20px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: -0.02em;
+            border-bottom: 1px solid rgba(255, 255, 255, .07);
+        }
+
+        .sidebar-logo span {
+            color: var(--accent);
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 16px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-size: .875rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, .6);
+            cursor: pointer;
+            transition: background .2s, color .2s;
+            text-decoration: none;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+        }
+
+        .nav-item i {
+            width: 18px;
+            text-align: center;
+            font-size: .9rem;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, .07);
+            color: rgba(255, 255, 255, .9);
+        }
+
+        .nav-item.active {
+            background: rgba(255, 186, 0, .15);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .nav-section-title {
+            font-size: .68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            color: rgba(255, 255, 255, .25);
+            padding: 16px 14px 8px;
+        }
+
+        .sidebar-footer {
+            padding: 16px 12px;
+            border-top: 1px solid rgba(255, 255, 255, .07);
+        }
+
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, .06);
+        }
+
+        .user-av {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .75rem;
+            font-weight: 800;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .user-name {
+            font-size: .8rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .user-role {
+            font-size: .72rem;
+            color: rgba(255, 255, 255, .4);
+            margin-top: 1px;
+        }
+
+        .logout-btn {
+            margin-left: auto;
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            background: rgba(255, 255, 255, .06);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, .4);
+            cursor: pointer;
+            transition: background .2s, color .2s;
+            flex-shrink: 0;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 0, 0, .15);
+            color: #ff7070;
+        }
+
+        /* MAIN */
+        .main {
+            margin-left: 240px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            background: var(--white);
+            border-bottom: 1px solid var(--gray-50);
+            padding: 0 32px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        .topbar-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--black);
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .notif-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 1.5px solid var(--gray-50);
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .9rem;
+            color: var(--gray-500);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .notif-dot {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 1.5px solid white;
+        }
+
+        .btn-new {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 9px;
+            padding: 9px 18px;
+            font-family: 'Inter', sans-serif;
+            font-size: .825rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            transition: opacity .2s;
+        }
+
+        .btn-new:hover {
+            opacity: .88;
+        }
+
+        .content {
+            padding: 32px;
+            flex: 1;
+        }
+
+        /* GREETING */
+        .greeting {
+            margin-bottom: 28px;
+        }
+
+        .greeting h2 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--black);
+            letter-spacing: -0.03em;
+            margin-bottom: 4px;
+        }
+
+        .greeting p {
+            font-size: .875rem;
+            color: var(--gray-500);
+        }
+
+        /* STAT CARDS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border: 1px solid var(--gray-50);
+            border-radius: 14px;
+            padding: 22px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--accent-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .9rem;
+            margin-bottom: 14px;
+        }
+
+        .stat-num {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--black);
+            letter-spacing: -0.04em;
+        }
+
+        .stat-lbl {
+            font-size: .78rem;
+            color: var(--gray-500);
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        /* QUICK ACTIONS */
+        .qa-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .qa-btn {
+            background: var(--white);
+            border: 1.5px solid var(--gray-50);
+            border-radius: 12px;
+            padding: 18px 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color .2s, box-shadow .2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .qa-btn:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 16px rgba(30, 107, 46, .08);
+        }
+
+        .qa-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--accent-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .qa-label {
+            font-size: .78rem;
+            font-weight: 600;
+            color: var(--black);
+        }
+
+        /* TWO COL */
+        .two-col {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--gray-50);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 18px 22px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--gray-50);
+        }
+
+        .card-title {
+            font-size: .9rem;
+            font-weight: 700;
+            color: var(--black);
+        }
+
+        .card-body {
+            padding: 16px 22px;
+        }
+
+        /* PROJECT TABLE */
+        .proj-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .proj-table th {
+            text-align: left;
+            font-size: .7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .07em;
+            color: var(--gray-300);
+            padding: 8px 12px;
+            background: var(--off-white);
+        }
+
+        .proj-table td {
+            padding: 14px 12px;
+            border-bottom: 1px solid var(--gray-50);
+            font-size: .85rem;
+        }
+
+        .proj-table tr:last-child td {
+            border: none;
+        }
+
+        .proj-table tr:hover td {
+            background: var(--off-white);
+        }
+
+        .proj-name {
+            font-weight: 600;
+            color: var(--black);
+        }
+
+        .proj-type {
+            font-size: .75rem;
+            color: var(--gray-500);
+            margin-top: 2px;
+        }
+
+        .empty-row td {
+            text-align: center;
+            color: var(--gray-300);
+            padding: 40px !important;
+        }
+
+        /* BADGE */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: .72rem;
+            font-weight: 600;
+        }
+
+        .badge::before {
+            content: '';
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .badge.pending {
+            background: var(--gray-50);
+            color: var(--gray-500);
+        }
+
+        .badge.in_progress {
+            background: rgba(79, 160, 101, .12);
+            color: var(--primary-light);
+        }
+
+        .badge.review {
+            background: rgba(255, 186, 0, .12);
+            color: #b58900;
+        }
+
+        .badge.done {
+            background: rgba(30, 107, 46, .1);
+            color: var(--primary);
+        }
+
+        .badge.cancelled {
+            background: rgba(200, 0, 0, .08);
+            color: #b00;
+        }
+
+        /* PROG BAR */
+        .prog-bar-wrap {
+            width: 100%;
+            background: var(--gray-50);
+            border-radius: 4px;
+            height: 6px;
+        }
+
+        .prog-bar {
+            height: 6px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        /* ACTIVITY */
+        .activity-item {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--gray-50);
+        }
+
+        .activity-item:last-child {
+            border: none;
+        }
+
+        .act-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: var(--accent-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .8rem;
+            flex-shrink: 0;
+        }
+
+        .act-title {
+            font-size: .835rem;
+            font-weight: 600;
+            color: var(--black);
+        }
+
+        .act-sub {
+            font-size: .75rem;
+            color: var(--gray-500);
+            margin-top: 2px;
+        }
+
+        .act-time {
+            font-size: .7rem;
+            color: var(--gray-300);
+            margin-left: auto;
+            padding-left: 10px;
+            white-space: nowrap;
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .25s;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: 18px;
+            padding: 32px;
+            width: 100%;
+            max-width: 480px;
+            margin: 20px;
+            transform: translateY(20px);
+            transition: transform .25s;
+        }
+
+        .modal-overlay.open .modal {
+            transform: translateY(0);
+        }
+
+        .modal-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--black);
+            margin-bottom: 4px;
+        }
+
+        .modal-sub {
+            font-size: .85rem;
+            color: var(--gray-500);
+            margin-bottom: 24px;
+        }
+
+        .modal-close {
+            float: right;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--gray-300);
+            cursor: pointer;
+            margin-top: -4px;
+        }
+
+        .mform-group {
+            margin-bottom: 16px;
+        }
+
+        .mform-label {
+            display: block;
+            font-size: .75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            color: var(--gray-500);
+            margin-bottom: 7px;
+        }
+
+        .mform-input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid var(--gray-100);
+            border-radius: 9px;
+            font-family: 'Inter', sans-serif;
+            font-size: .875rem;
+            color: var(--black);
+            background: var(--off-white);
+            outline: none;
+            transition: border-color .2s;
+        }
+
+        .mform-input:focus {
+            border-color: var(--primary);
+        }
+
+        textarea.mform-input {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-modal-submit {
+            width: 100%;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            padding: 13px;
+            font-family: 'Inter', sans-serif;
+            font-size: .9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity .2s;
+            margin-top: 8px;
+        }
+
+        .btn-modal-submit:hover {
+            opacity: .88;
+        }
+
+        .modal-alert {
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: .82rem;
+            margin-bottom: 14px;
+            display: none;
+        }
+
+        .modal-alert.success {
+            background: var(--accent-light);
+            color: var(--primary);
+            border: 1px solid #ffe066;
+            display: block;
+        }
+
+        .modal-alert.error {
+            background: #fff0f0;
+            color: #c0392b;
+            border: 1px solid #ffd0d0;
+            display: block;
+        }
+
+        /* PROFILE SECTION */
+        .profile-wrap {
+            max-width: 600px;
+        }
+
+        .profile-card {
+            background: var(--white);
+            border: 1px solid var(--gray-50);
+            border-radius: 14px;
+            padding: 32px;
+        }
+
+        .profile-av {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+
+        .profile-name {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--black);
+            margin-bottom: 4px;
+        }
+
+        .profile-email {
+            font-size: .875rem;
+            color: var(--gray-500);
+            margin-bottom: 20px;
+        }
+
+        .profile-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--accent-light);
+            color: var(--primary);
+            font-size: .75rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        @media (max-width: 1100px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+
+            .qa-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform .3s;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .content {
+                padding: 20px 16px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* ── PROJ CARDS ── */
+        .proj-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .proj-card {
+            background: var(--white);
+            border: 1px solid var(--gray-50);
+            border-radius: 14px;
+            padding: 20px 22px;
+            transition: box-shadow .2s;
+        }
+
+        .proj-card:hover {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, .07);
+        }
+
+        .proj-card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 18px;
+        }
+
+        .proj-card-foot {
+            margin-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* ── STATUS TRACKER ── */
+        .tracker {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .tracker-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .tracker-line {
+            flex: 1;
+            height: 2px;
+            background: var(--gray-100);
+            min-width: 20px;
+        }
+
+        .tracker-dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid var(--gray-100);
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .65rem;
+            color: var(--gray-300);
+            transition: all .3s;
+        }
+
+        .tracker-lbl {
+            font-size: .62rem;
+            color: var(--gray-300);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .tracker-step.done .tracker-dot {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+        }
+
+        .tracker-step.done .tracker-lbl {
+            color: var(--primary);
+        }
+
+        .tracker-step.active .tracker-dot {
+            box-shadow: 0 0 0 4px rgba(30, 107, 46, .15);
+        }
+
+        .tracker-step.done~.tracker-line {
+            background: var(--primary);
+        }
+
+        /* ── ADMIN NOTES ── */
+        .proj-note {
+            margin-top: 12px;
+            padding: 10px 14px;
+            background: rgba(255, 186, 0, .08);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 8px 8px 0;
+            font-size: .83rem;
+            color: var(--gray-700);
+            line-height: 1.5;
+        }
+
+        .proj-note i {
+            color: var(--accent);
+            margin-right: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">Bantu<span>Desain</span></div>
+        <nav class="sidebar-nav">
+            <button class="nav-item active" onclick="showSection('dashboard',this)"><i class="fas fa-home"></i>
+                Dashboard</button>
+            <button class="nav-item" onclick="showSection('projects',this)"><i class="fas fa-folder-open"></i> Proyek
+                Saya</button>
+            <div class="nav-section-title">Akun</div>
+            <button class="nav-item" onclick="showSection('profile',this)"><i class="fas fa-user"></i> Profil</button>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-card">
+                <div class="user-av" id="sidebarAv">DU</div>
+                <div>
+                    <div class="user-name" id="sidebarName">Loading...</div>
+                    <div class="user-role">Klien</div>
+                </div>
+                <button class="logout-btn" onclick="logout()" title="Logout"><i
+                        class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main">
+        <header class="topbar">
+            <div style="display:flex;align-items:center;gap:14px;">
+                <button id="menuBtn"
+                    style="display:none;background:none;border:none;font-size:1.1rem;color:var(--gray-500);cursor:pointer;"
+                    onclick="document.getElementById('sidebar').classList.toggle('open')">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <span class="topbar-title" id="topbarTitle">Dashboard</span>
+            </div>
+            <div class="topbar-right">
+                <button class="notif-btn"><i class="fas fa-bell"></i><span class="notif-dot"></span></button>
+                <button class="btn-new" onclick="openModal()"><i class="fas fa-plus"></i> Proyek Baru</button>
+            </div>
+        </header>
+
+        <div class="content" id="mainContent">
+            <!-- Dashboard (default) -->
+        </div>
+    </div>
+
+    <!-- MODAL New Project -->
+    <div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-title">Buat Proyek Baru</div>
+            <div class="modal-sub">Isi detail proyek dan kami akan menghubungkan Anda dengan designer terbaik.</div>
+            <div class="modal-alert" id="modalAlert"></div>
+            <form id="newProjectForm">
+                <div class="mform-group">
+                    <label class="mform-label">Nama Proyek</label>
+                    <input type="text" id="projName" class="mform-input" placeholder="Contoh: Logo untuk Brand Saya"
+                        required>
+                </div>
+                <div class="mform-group">
+                    <label class="mform-label">Jenis Layanan</label>
+                    <select id="projService" class="mform-input" required>
+                        <option value="">-- Pilih Layanan --</option>
+                        <option>Logo Design</option>
+                        <option>UI/UX Design</option>
+                        <option>Social Media Design</option>
+                        <option>Branding Package</option>
+                        <option>Print Design</option>
+                        <option>Illustration</option>
+                    </select>
+                </div>
+                <div class="mform-group">
+                    <label class="mform-label">Budget</label>
+                    <input type="text" id="projBudget" class="mform-input" placeholder="Contoh: Rp 1.000.000">
+                </div>
+                <div class="mform-group">
+                    <label class="mform-label">Deskripsi Proyek</label>
+                    <textarea id="projDesc" class="mform-input"
+                        placeholder="Ceritakan kebutuhan desain Anda secara detail..." required></textarea>
+                </div>
+                <button type="submit" class="btn-modal-submit" id="submitProjBtn">
+                    <i class="fas fa-paper-plane"></i> Submit Proyek
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ── GLOBALS ──
+        let currentUser = null;
+        let allProjects = [];
+
+        // ── STATUS LABEL MAP ──
+        const statusLabel = { pending: 'Menunggu', in_progress: 'Berlangsung', review: 'Review', done: 'Selesai', cancelled: 'Dibatalkan' };
+        const progressMap = { pending: 10, in_progress: 60, review: 85, done: 100, cancelled: 0 };
+
+        // ── DATE HELPER ──
+        function timeAgo(dateStr) {
+            const diff = (Date.now() - new Date(dateStr)) / 1000;
+            if (diff < 60) return 'Baru saja';
+            if (diff < 3600) return Math.floor(diff / 60) + ' menit lalu';
+            if (diff < 86400) return Math.floor(diff / 3600) + ' jam lalu';
+            return Math.floor(diff / 86400) + ' hari lalu';
+        }
+
+        // ── INIT ──
+        async function init() {
+            try {
+                const res = await fetch('api/session.php');
+                const sess = await res.json();
+
+                if (!sess.loggedIn) { window.location.href = 'login.html'; return; }
+                if (sess.role === 'admin') { window.location.href = 'admin-dashboard.html'; return; }
+
+                currentUser = sess;
+                document.getElementById('sidebarName').textContent = sess.name;
+                document.getElementById('sidebarAv').textContent = sess.name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+
+                await loadProjects();
+                renderDashboard();
+            } catch (err) {
+                document.getElementById('mainContent').innerHTML = `
+            <div style="text-align:center;padding:80px 20px;color:var(--gray-500)">
+                <i class="fas fa-exclamation-triangle" style="font-size:2rem;color:var(--accent);margin-bottom:12px"></i>
+                <div style="font-weight:700;margin-bottom:8px">Tidak dapat terhubung ke server</div>
+                <div style="font-size:.85rem">Pastikan XAMPP aktif dan database sudah diimport.</div>
+                <a href="login.html" style="display:inline-block;margin-top:20px;color:var(--primary);font-weight:600">← Kembali ke Login</a>
+            </div>`;
+            }
+        }
+
+        // ── LOAD PROJECTS ──
+        async function loadProjects() {
+            const res = await fetch('api/projects.php');
+            const d = await res.json();
+            allProjects = d.success ? d.data : [];
+        }
+
+        // ── RENDER DASHBOARD ──
+        function renderDashboard() {
+            const active = allProjects.filter(p => p.status !== 'done' && p.status !== 'cancelled').length;
+            const done = allProjects.filter(p => p.status === 'done').length;
+            const review = allProjects.filter(p => p.status === 'review').length;
+            const pending = allProjects.filter(p => p.status === 'pending').length;
+
+            const projectRows = allProjects.length ? allProjects.slice(0, 6).map(p => `
+        <tr>
+            <td><div class="proj-name">${escHtml(p.name)}</div><div class="proj-type">${escHtml(p.service_type)}</div></td>
+            <td><span class="badge ${p.status}">${statusLabel[p.status] || p.status}</span></td>
+            <td style="width:120px">
+                <div class="prog-bar-wrap"><div class="prog-bar" style="width:${progressMap[p.status] || 0}%"></div></div>
+                <div style="font-size:.7rem;color:var(--gray-300);margin-top:4px">${progressMap[p.status] || 0}%</div>
+            </td>
+            <td style="font-size:.8rem;color:var(--gray-500)">${new Date(p.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</td>
+        </tr>`).join('') : `<tr class="empty-row"><td colspan="4"><i class="fas fa-folder-open" style="font-size:2rem;display:block;margin-bottom:10px;color:var(--gray-100)"></i>Belum ada proyek. Klik "Proyek Baru" untuk memulai!</td></tr>`;
+
+            const actRows = allProjects.slice(0, 4).map(p => `
+        <div class="activity-item">
+            <div class="act-icon"><i class="fas fa-palette"></i></div>
+            <div><div class="act-title">${escHtml(p.name)}</div><div class="act-sub">${statusLabel[p.status]}</div></div>
+            <span class="act-time">${timeAgo(p.created_at)}</span>
+        </div>`).join('') || '<div style="color:var(--gray-300);font-size:.85rem;text-align:center;padding:20px 0">Belum ada aktivitas</div>';
+
+            document.getElementById('mainContent').innerHTML = `
+        <div class="greeting">
+            <h2>Selamat datang, ${escHtml(currentUser.name.split(' ')[0])}! 👋</h2>
+            <p>Berikut ringkasan aktivitas proyek desain Anda.</p>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-folder-open"></i></div><div class="stat-num">${active}</div><div class="stat-lbl">Proyek Aktif</div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-check-circle"></i></div><div class="stat-num">${done}</div><div class="stat-lbl">Selesai</div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-eye"></i></div><div class="stat-num">${review}</div><div class="stat-lbl">Menunggu Review</div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-clock"></i></div><div class="stat-num">${pending}</div><div class="stat-lbl">Pending</div></div>
+        </div>
+        <div class="qa-grid">
+            <a href="#" class="qa-btn" onclick="openModal();return false;"><div class="qa-icon"><i class="fas fa-plus"></i></div><span class="qa-label">Proyek Baru</span></a>
+            <a href="#" class="qa-btn" onclick="showSection('projects',document.querySelectorAll('.nav-item')[1]);return false;"><div class="qa-icon"><i class="fas fa-folder-open"></i></div><span class="qa-label">Semua Proyek</span></a>
+            <a href="#" class="qa-btn"><div class="qa-icon"><i class="fas fa-download"></i></div><span class="qa-label">Unduh File</span></a>
+            <a href="#" class="qa-btn"><div class="qa-icon"><i class="fas fa-headset"></i></div><span class="qa-label">Bantuan</span></a>
+        </div>
+        <div class="two-col">
+            <div class="card">
+                <div class="card-header"><span class="card-title">Proyek Saya</span><a href="#" onclick="showSection('projects',document.querySelectorAll('.nav-item')[1]);return false;" style="font-size:.78rem;color:var(--primary);font-weight:600;text-decoration:none">Lihat semua →</a></div>
+                <div style="overflow-x:auto;">
+                    <table class="proj-table">
+                        <thead><tr><th>Proyek</th><th>Status</th><th>Progress</th><th>Dibuat</th></tr></thead>
+                        <tbody>${projectRows}</tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header"><span class="card-title">Aktivitas Terbaru</span></div>
+                <div class="card-body">${actRows}</div>
+            </div>
+        </div>`;
+        }
+
+        // ── RENDER PROJECTS PAGE ──
+        function renderProjects() {
+            const cards = allProjects.length ? allProjects.map(p => {
+                const pct = progressMap[p.status] || 0;
+                const steps = [
+                    { key: 'pending', label: 'Order Masuk' },
+                    { key: 'in_progress', label: 'Desain' },
+                    { key: 'review', label: 'Review' },
+                    { key: 'done', label: 'Selesai' },
+                ];
+                const order = ['pending', 'in_progress', 'review', 'done'];
+                const curIdx = order.indexOf(p.status);
+                const stepHtml = steps.map((s, i) => `
+                    <div class="tracker-step ${i <= curIdx ? 'done' : ''} ${p.status === s.key ? 'active' : ''}">
+                        <div class="tracker-dot"><i class="fas fa-check"></i></div>
+                        <div class="tracker-lbl">${s.label}</div>
+                    </div>`).join('<div class="tracker-line"></div>');
+
+                const notesHtml = p.notes
+                    ? `<div class="proj-note"><i class="fas fa-comment-alt"></i> <strong>Catatan Admin:</strong> ${escHtml(p.notes)}</div>`
+                    : '';
+
+                return `
+                <div class="proj-card">
+                    <div class="proj-card-head">
+                        <div>
+                            <div class="proj-name">${escHtml(p.name)}</div>
+                            <div class="proj-type">${escHtml(p.service_type)}${p.budget ? ' &nbsp;·&nbsp; ' + escHtml(p.budget) : ''}</div>
+                        </div>
+                        <span class="badge ${p.status}">${statusLabel[p.status] || p.status}</span>
+                    </div>
+                    <div class="tracker">${stepHtml}</div>
+                    <div class="prog-bar-wrap" style="margin-top:8px">
+                        <div class="prog-bar" style="width:${pct}%"></div>
+                    </div>
+                    ${notesHtml}
+                    <div class="proj-card-foot">
+                        <span style="font-size:.75rem;color:var(--gray-300)">
+                            <i class="fas fa-calendar-alt"></i>
+                            ${new Date(p.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}
+                        </span>
+                        ${p.description ? `<span style="font-size:.75rem;color:var(--gray-500);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(p.description)}</span>` : ''}
+                    </div>
+                </div>`;
+            }).join('') : `<div class="empty-state"><i class="fas fa-inbox"></i><br>Belum ada proyek.<br><button class="btn-new" style="margin-top:16px" onclick="openModal()"><i class="fas fa-plus"></i> Buat Proyek Baru</button></div>`;
+
+            document.getElementById('mainContent').innerHTML = `
+            <div class="greeting"><h2>Proyek Saya</h2><p>Daftar semua proyek desain Anda.</p></div>
+            <div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+                <button class="btn-new" onclick="openModal()"><i class="fas fa-plus"></i> Proyek Baru</button>
+            </div>
+            <div class="proj-cards">${cards}</div>`;
+        }
+
+        // ── RENDER PROFILE ──
+        function renderProfile() {
+            const initials = currentUser.name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+            document.getElementById('mainContent').innerHTML = `
+            <div class="greeting"><h2>Profil Saya</h2></div>
+            <div class="profile-wrap">
+                <div class="profile-card">
+                    <div class="profile-av">${initials}</div>
+                    <div class="profile-name" id="pName">${escHtml(currentUser.name)}</div>
+                    <div class="profile-email">${escHtml(currentUser.email)}</div>
+                    <span class="profile-badge"><i class="fas fa-user"></i> Klien</span>
+
+                    <div style="margin-top:24px;padding-top:24px;border-top:1px solid var(--gray-50)">
+                        <div style="font-size:.8rem;color:var(--gray-500);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:16px">Edit Profil</div>
+                        <div id="profileMsg" style="display:none;padding:10px 14px;border-radius:8px;font-size:.83rem;margin-bottom:14px;font-weight:600"></div>
+                        <div class="mform-group">
+                            <label class="mform-label">Nama Lengkap</label>
+                            <input type="text" id="editName" class="mform-input" value="${escHtml(currentUser.name)}">
+                        </div>
+                        <div class="mform-group">
+                            <label class="mform-label">No. HP</label>
+                            <input type="text" id="editPhone" class="mform-input" placeholder="Contoh: 08123456789" value="${escHtml(currentUser.phone || '')}">
+                        </div>
+                        <button class="btn-modal-submit" onclick="saveProfile()" id="saveProfileBtn">
+                            <i class="fas fa-save"></i> Simpan Perubahan
+                        </button>
+                    </div>
+
+                    <div style="margin-top:24px;padding-top:24px;border-top:1px solid var(--gray-50)">
+                        <div style="font-size:.8rem;color:var(--gray-500);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:16px">Statistik</div>
+                        <div style="display:flex;gap:24px">
+                            <div><div style="font-size:1.4rem;font-weight:800;color:var(--primary)">${allProjects.length}</div><div style="font-size:.78rem;color:var(--gray-500)">Total Proyek</div></div>
+                            <div><div style="font-size:1.4rem;font-weight:800;color:var(--accent)">${allProjects.filter(p => p.status === 'done').length}</div><div style="font-size:.78rem;color:var(--gray-500)">Selesai</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        async function saveProfile() {
+            const btn = document.getElementById('saveProfileBtn');
+            const msg = document.getElementById('profileMsg');
+            const name = document.getElementById('editName').value.trim();
+            const phone = document.getElementById('editPhone').value.trim();
+            if (!name) { showProfileMsg('Nama tidak boleh kosong.', 'error'); return; }
+            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+            try {
+                const res = await fetch('api/profile.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, phone })
+                });
+                const d = await res.json();
+                if (d.success) {
+                    currentUser.name = name;
+                    currentUser.phone = phone;
+                    document.getElementById('sidebarName').textContent = name;
+                    document.getElementById('sidebarAv').textContent = name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+                    showProfileMsg('Profil berhasil disimpan! ✅', 'success');
+                } else {
+                    showProfileMsg(d.message || 'Gagal menyimpan.', 'error');
+                }
+            } catch (e) { showProfileMsg('Koneksi gagal.', 'error'); }
+            btn.disabled = false; btn.innerHTML = '<i class="fas fa-save"></i> Simpan Perubahan';
+        }
+
+        function showProfileMsg(text, type) {
+            const el = document.getElementById('profileMsg');
+            el.style.display = 'block';
+            el.style.background = type === 'success' ? 'rgba(30,107,46,.1)' : 'rgba(200,0,0,.08)';
+            el.style.color = type === 'success' ? 'var(--primary)' : '#b00';
+            el.textContent = text;
+        }
+
+        // ── SECTION SWITCH ──
+        function showSection(name, el) {
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            if (el) el.classList.add('active');
+            const titles = { dashboard: 'Dashboard', projects: 'Proyek Saya', profile: 'Profil' };
+            document.getElementById('topbarTitle').textContent = titles[name] || 'Dashboard';
+            if (name === 'dashboard') renderDashboard();
+            else if (name === 'projects') renderProjects();
+            else if (name === 'profile') renderProfile();
+        }
+
+        // ── MODAL ──
+        function openModal() { document.getElementById('modalOverlay').classList.add('open'); document.getElementById('modalAlert').className = 'modal-alert'; document.getElementById('newProjectForm').reset(); }
+        function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+
+        document.getElementById('newProjectForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitProjBtn');
+            const alert = document.getElementById('modalAlert');
+            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+
+            try {
+                const res = await fetch('api/projects.php', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: document.getElementById('projName').value.trim(),
+                        service_type: document.getElementById('projService').value,
+                        budget: document.getElementById('projBudget').value.trim(),
+                        description: document.getElementById('projDesc').value.trim()
+                    })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert.className = 'modal-alert success';
+                    alert.textContent = '✅ Proyek berhasil disubmit! Tim kami akan menghubungi Anda dalam 24 jam.';
+                    await loadProjects();
+                    setTimeout(() => { closeModal(); renderDashboard(); }, 1500);
+                } else {
+                    alert.className = 'modal-alert error';
+                    alert.textContent = data.message || 'Gagal submit proyek.';
+                }
+            } catch (err) {
+                alert.className = 'modal-alert error';
+                alert.textContent = 'Koneksi ke server gagal.';
+            }
+            btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Proyek';
+        });
+
+        // ── LOGOUT ──
+        async function logout() {
+            await fetch('api/logout.php', { method: 'POST' });
+            window.location.href = 'login.html';
+        }
+
+        // ── ESCAPE HTML ──
+        function escHtml(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        // ── RESPONSIVE ──
+        if (window.innerWidth <= 768) document.getElementById('menuBtn').style.display = 'block';
+
+        init();
+    </script>
+</body>
+
+</html>

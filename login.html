@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk — Bantu Desain</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary: #1E6B2E;
+            --primary-dark: #143d1e;
+            --primary-light: #4FA065;
+            --accent: #FFBA00;
+            --accent-light: #FFF4C2;
+            --white: #fff;
+            --off-white: #f7faf7;
+            --gray-100: #e8f0e9;
+            --gray-300: #a8c0aa;
+            --gray-500: #5a7a5c;
+            --gray-700: #2d4a2f;
+            --black: #111a13;
+            --ease: cubic-bezier(.4, 0, .2, 1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--white);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* LEFT PANEL */
+        .panel-left {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1a5225 60%, #0f3016 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 48px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .panel-left::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 186, 0, .15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .panel-left::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(79, 160, 101, .2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .panel-left-inner {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 380px;
+        }
+
+        .panel-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 48px;
+            letter-spacing: -0.02em;
+        }
+
+        .panel-logo span {
+            color: var(--accent);
+        }
+
+        .panel-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.2;
+            margin-bottom: 16px;
+            letter-spacing: -0.03em;
+        }
+
+        .panel-title span {
+            color: var(--accent);
+        }
+
+        .panel-desc {
+            font-size: .9rem;
+            color: rgba(255, 255, 255, .6);
+            line-height: 1.7;
+            margin-bottom: 48px;
+        }
+
+        /* feature pills */
+        .feat-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            text-align: left;
+        }
+
+        .feat-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .feat-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: rgba(255, 186, 0, .15);
+            border: 1px solid rgba(255, 186, 0, .3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .feat-dot i {
+            font-size: .8rem;
+            color: var(--accent);
+        }
+
+        .feat-text {
+            font-size: .85rem;
+            color: rgba(255, 255, 255, .75);
+            font-weight: 500;
+        }
+
+        /* RIGHT PANEL */
+        .panel-right {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 48px;
+            background: var(--white);
+        }
+
+        .form-wrap {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .form-header {
+            margin-bottom: 36px;
+        }
+
+        .form-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--black);
+            letter-spacing: -0.03em;
+            margin-bottom: 6px;
+        }
+
+        .form-subtitle {
+            font-size: .875rem;
+            color: var(--gray-500);
+        }
+
+        .form-subtitle a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .form-subtitle a:hover {
+            text-decoration: underline;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: .78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            color: var(--gray-500);
+            margin-bottom: 8px;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-300);
+            font-size: .85rem;
+            pointer-events: none;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 13px 14px 13px 40px;
+            border: 1.5px solid var(--gray-100);
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: .9rem;
+            color: var(--black);
+            background: var(--off-white);
+            outline: none;
+            transition: border-color .2s, background .2s;
+        }
+
+        .form-input::placeholder {
+            color: var(--gray-300);
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            background: var(--white);
+        }
+
+        .form-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .check-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .82rem;
+            color: var(--gray-500);
+            cursor: pointer;
+        }
+
+        .check-label input[type=checkbox] {
+            accent-color: var(--primary);
+            width: 15px;
+            height: 15px;
+        }
+
+        .forgot-link {
+            font-size: .82rem;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        .btn-login {
+            width: 100%;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            padding: 14px;
+            font-family: 'Inter', sans-serif;
+            font-size: .9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity .2s, transform .2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-login:hover {
+            opacity: .88;
+            transform: translateY(-1px);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 22px 0;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--gray-100);
+        }
+
+        .divider span {
+            font-size: .78rem;
+            color: var(--gray-300);
+            white-space: nowrap;
+        }
+
+        .social-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn-social {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1.5px solid var(--gray-100);
+            background: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: .85rem;
+            font-weight: 600;
+            color: var(--gray-700);
+            cursor: pointer;
+            transition: border-color .2s, background .2s;
+        }
+
+        .btn-social:hover {
+            border-color: var(--gray-300);
+            background: var(--off-white);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 28px;
+            font-size: .8rem;
+            color: var(--gray-300);
+            text-decoration: none;
+            transition: color .2s;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+        }
+
+        .back-link i {
+            margin-right: 6px;
+        }
+
+        /* Error / Alert */
+        .alert {
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: .85rem;
+            font-weight: 500;
+            margin-bottom: 16px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert.error {
+            background: #fff0f0;
+            border: 1px solid #ffd0d0;
+            color: #c0392b;
+            display: flex;
+        }
+
+        .alert.success {
+            background: var(--accent-light);
+            border: 1px solid #ffe066;
+            color: var(--primary);
+            display: flex;
+        }
+
+        /* Demo credential box */
+        .demo-box {
+            background: var(--accent-light);
+            border: 1px solid #ffe066;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-size: .8rem;
+            color: var(--gray-700);
+        }
+
+        .demo-box strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 4px;
+            font-size: .78rem;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+        }
+
+        .demo-cred {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                grid-template-columns: 1fr;
+            }
+
+            .panel-left {
+                display: none;
+            }
+
+            .panel-right {
+                padding: 40px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- LEFT -->
+    <div class="panel-left">
+        <div class="panel-left-inner">
+            <div class="panel-logo">Bantu<span>Desain</span></div>
+            <h2 class="panel-title">Selamat Datang <span>Kembali!</span></h2>
+            <p class="panel-desc">Kelola proyek desain Anda, pantau progress, dan komunikasi langsung dengan designer
+                terbaik.</p>
+            <div class="feat-list">
+                <div class="feat-item">
+                    <div class="feat-dot"><i class="fas fa-shield-alt"></i></div>
+                    <span class="feat-text">Akun aman & terenkripsi</span>
+                </div>
+                <div class="feat-item">
+                    <div class="feat-dot"><i class="fas fa-bolt"></i></div>
+                    <span class="feat-text">Dashboard proyek real-time</span>
+                </div>
+                <div class="feat-item">
+                    <div class="feat-dot"><i class="fas fa-comments"></i></div>
+                    <span class="feat-text">Chat langsung dengan designer</span>
+                </div>
+                <div class="feat-item">
+                    <div class="feat-dot"><i class="fas fa-download"></i></div>
+                    <span class="feat-text">Unduh file desain kapan saja</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="panel-right">
+        <div class="form-wrap">
+            <div class="form-header">
+                <h1 class="form-title">Masuk ke Akun</h1>
+                <p class="form-subtitle">Belum punya akun? <a href="register.html">Daftar gratis →</a></p>
+            </div>
+
+            <!-- Demo box -->
+            <div class="demo-box">
+                <strong>🔑 Akun Demo</strong>
+                <div class="demo-cred"><span>Email:</span><span>demo@bantudesain.com</span></div>
+                <div class="demo-cred"><span>Password:</span><span>Demo1234</span></div>
+            </div>
+
+            <div class="alert" id="alertBox">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="alertMsg">Email atau password salah.</span>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <div class="input-wrap">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" id="loginEmail" class="form-input" placeholder="email@contoh.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <div class="input-wrap">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" id="loginPass" class="form-input" placeholder="••••••••" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <label class="check-label">
+                        <input type="checkbox"> Ingat saya
+                    </label>
+                    <a href="#" class="forgot-link">Lupa password?</a>
+                </div>
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-arrow-right-to-bracket"></i> Masuk Sekarang
+                </button>
+            </form>
+
+            <div class="divider"><span>Atau masuk dengan</span></div>
+            <div class="social-row">
+                <button class="btn-social"><i class="fab fa-google" style="color:#EA4335"></i> Google</button>
+                <button class="btn-social"><i class="fab fa-facebook" style="color:#1877F2"></i> Facebook</button>
+            </div>
+            <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i>Kembali ke beranda</a>
+        </div>
+    </div>
+
+    <script>
+        // Check PHP session first
+        fetch('api/session.php').then(r => r.json()).then(s => {
+            if (s.loggedIn) window.location.href = s.role === 'admin' ? 'admin-dashboard.html' : 'client-dashboard.html';
+        }).catch(() => {
+            // If PHP not available, fallback to localStorage check
+            const sess = JSON.parse(localStorage.getItem('bd_session') || '{}');
+            if (sess.loggedIn) window.location.href = 'client-dashboard.html';
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const alertBox = document.getElementById('alertBox');
+            const alertMsg = document.getElementById('alertMsg');
+            const btn = this.querySelector('button[type=submit]');
+            const origHTML = btn.innerHTML;
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Masuk...';
+
+            const payload = {
+                email: document.getElementById('loginEmail').value.trim(),
+                password: document.getElementById('loginPass').value
+            };
+
+            try {
+                const res = await fetch('api/login.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    alertBox.className = 'alert success';
+                    alertMsg.textContent = 'Login berhasil! Mengalihkan...';
+                    setTimeout(() => { window.location.href = data.redirect; }, 900);
+                } else {
+                    alertBox.className = 'alert error';
+                    alertMsg.textContent = data.message || 'Email atau password salah.';
+                    document.getElementById('loginPass').value = '';
+                    btn.disabled = false; btn.innerHTML = origHTML;
+                }
+            } catch (err) {
+                alertBox.className = 'alert error';
+                alertMsg.textContent = 'Gagal terhubung ke server. Pastikan XAMPP aktif.';
+                btn.disabled = false; btn.innerHTML = origHTML;
+            }
+        });
+    </script>
+</body>
+
+</html>

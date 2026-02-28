@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — Bantu Desain</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary: #1E6B2E;
+            --primary-dark: #143d1e;
+            --primary-light: #4FA065;
+            --accent: #FFBA00;
+            --accent-light: #FFF4C2;
+            --white: #fff;
+            --off-white: #f7faf7;
+            --gray-50: #f0f4f0;
+            --gray-100: #dde7de;
+            --gray-300: #a8c0aa;
+            --gray-500: #5a7a5c;
+            --gray-700: #2d4a2f;
+            --black: #111a13;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--off-white);
+            color: var(--black);
+            display: flex;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 240px;
+            flex-shrink: 0;
+            background: var(--primary-dark);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 50;
+        }
+
+        .sidebar-logo {
+            padding: 22px 24px 18px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--white);
+            border-bottom: 1px solid rgba(255, 255, 255, .07);
+        }
+
+        .sidebar-logo span {
+            color: var(--accent);
+        }
+
+        .sidebar-badge {
+            display: inline-block;
+            background: rgba(255, 186, 0, .2);
+            color: var(--accent);
+            font-size: .65rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-left: 6px;
+            vertical-align: middle;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 14px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-size: .875rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, .6);
+            cursor: pointer;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            transition: background .2s, color .2s;
+        }
+
+        .nav-item i {
+            width: 18px;
+            text-align: center;
+            font-size: .9rem;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, .07);
+            color: rgba(255, 255, 255, .9);
+        }
+
+        .nav-item.active {
+            background: rgba(255, 186, 0, .15);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .nav-section-title {
+            font-size: .65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            color: rgba(255, 255, 255, .25);
+            padding: 14px 14px 6px;
+        }
+
+        .sidebar-footer {
+            padding: 14px 12px;
+            border-top: 1px solid rgba(255, 255, 255, .07);
+        }
+
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, .06);
+        }
+
+        .user-av {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .72rem;
+            font-weight: 800;
+            color: var(--black);
+            flex-shrink: 0;
+        }
+
+        .user-name {
+            font-size: .78rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .user-role {
+            font-size: .68rem;
+            color: var(--accent);
+            margin-top: 1px;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            margin-left: auto;
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            background: rgba(255, 255, 255, .06);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, .4);
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background .2s, color .2s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 0, 0, .15);
+            color: #ff7070;
+        }
+
+        /* MAIN */
+        .main {
+            margin-left: 240px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            background: var(--white);
+            border-bottom: 1px solid var(--gray-50);
+            padding: 0 28px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        .topbar-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--black);
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topbar-tag {
+            background: var(--accent-light);
+            color: var(--primary);
+            font-size: .72rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .content {
+            padding: 28px 28px 40px;
+            flex: 1;
+        }
+
+        /* STATS */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+            margin-bottom: 26px;
+        }
+
+        .scard {
+            background: var(--white);
+            border: 1px solid var(--gray-50);
+            border-radius: 12px;
+            padding: 18px 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scard::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+        }
+
+        .scard.c-total::before {
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .scard.c-pending::before {
+            background: #a8c0aa;
+        }
+
+        .scard.c-progress::before {
+            background: var(--primary-light);
+        }
+
+        .scard.c-review::before {
+            background: var(--accent);
+        }
+
+        .scard.c-done::before {
+            background: var(--primary);
+        }
+
+        .scard-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: var(--accent-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .85rem;
+            margin-bottom: 12px;
+        }
+
+        .scard-num {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            color: var(--black);
+        }
+
+        .scard-lbl {
+            font-size: .72rem;
+            color: var(--gray-500);
+            font-weight: 500;
+            margin-top: 3px;
+        }
+
+        /* FILTER BAR */
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 7px 16px;
+            border-radius: 20px;
+            border: 1.5px solid var(--gray-100);
+            font-family: 'Inter', sans-serif;
+            font-size: .78rem;
+            font-weight: 600;
+            color: var(--gray-500);
+            background: var(--white);
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+        }
+
+        .search-box {
+            margin-left: auto;
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 8px 14px 8px 36px;
+            border: 1.5px solid var(--gray-100);
+            border-radius: 20px;
+            font-family: 'Inter', sans-serif;
+            font-size: .82rem;
+            color: var(--black);
+            background: var(--white);
+            outline: none;
+            width: 220px;
+            transition: border-color .2s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-300);
+            font-size: .8rem;
+        }
+
+        /* ORDERS TABLE */
+        .table-card {
+            background: var(--white);
+            border: 1px solid var(--gray-50);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--gray-50);
+        }
+
+        .table-title {
+            font-size: .9rem;
+            font-weight: 700;
+            color: var(--black);
+        }
+
+        .table-count {
+            font-size: .78rem;
+            color: var(--gray-500);
+        }
+
+        table.otable {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table.otable th {
+            text-align: left;
+            font-size: .68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .07em;
+            color: var(--gray-300);
+            padding: 10px 14px;
+            background: var(--off-white);
+            white-space: nowrap;
+        }
+
+        table.otable td {
+            padding: 14px 14px;
+            border-bottom: 1px solid var(--gray-50);
+            font-size: .84rem;
+            vertical-align: middle;
+        }
+
+        table.otable tr:last-child td {
+            border: none;
+        }
+
+        table.otable tr:hover td {
+            background: #fafcfa;
+        }
+
+        .client-info .name {
+            font-weight: 600;
+            color: var(--black);
+        }
+
+        .client-info .email {
+            font-size: .72rem;
+            color: var(--gray-500);
+            margin-top: 2px;
+        }
+
+        .proj-info .pname {
+            font-weight: 600;
+            color: var(--black);
+        }
+
+        .proj-info .ptype {
+            font-size: .72rem;
+            color: var(--gray-500);
+            margin-top: 2px;
+        }
+
+        .budget-cell {
+            font-size: .82rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: .7rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .badge::before {
+            content: '';
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .badge.pending {
+            background: var(--gray-50);
+            color: var(--gray-500);
+        }
+
+        .badge.in_progress {
+            background: rgba(79, 160, 101, .12);
+            color: var(--primary-light);
+        }
+
+        .badge.review {
+            background: rgba(255, 186, 0, .12);
+            color: #b58900;
+        }
+
+        .badge.done {
+            background: rgba(30, 107, 46, .1);
+            color: var(--primary);
+        }
+
+        .badge.cancelled {
+            background: rgba(200, 0, 0, .08);
+            color: #b00;
+        }
+
+        /* STATUS DROPDOWN */
+        .status-select {
+            padding: 6px 28px 6px 10px;
+            border: 1.5px solid var(--gray-100);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: .78rem;
+            font-weight: 600;
+            color: var(--black);
+            background: var(--white);
+            cursor: pointer;
+            outline: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a8c0aa' stroke-width='2'%3E%3Cpolyline points='6,9 12,15 18,9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            transition: border-color .2s;
+        }
+
+        .status-select:focus {
+            border-color: var(--primary);
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 1.5px solid var(--gray-100);
+            background: var(--white);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .8rem;
+            cursor: pointer;
+            transition: all .2s;
+            color: var(--gray-500);
+        }
+
+        .action-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--off-white);
+        }
+
+        .action-btn.save {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .action-btn.save:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: var(--primary-dark);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: .85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 999;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all .3s;
+            pointer-events: none;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success i {
+            color: var(--accent);
+        }
+
+        .toast.error i {
+            color: #ff7070;
+        }
+
+        /* DETAIL MODAL */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .45);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .25s;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: 20px 20px 0 0;
+            padding: 28px 28px 36px;
+            width: 100%;
+            max-width: 640px;
+            transform: translateY(40px);
+            transition: transform .3s;
+        }
+
+        .modal-overlay.open .modal {
+            transform: translateY(0);
+        }
+
+        .modal-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--black);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            color: var(--gray-300);
+            cursor: pointer;
+        }
+
+        .detail-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 14px;
+            align-items: flex-start;
+        }
+
+        .detail-label {
+            width: 120px;
+            flex-shrink: 0;
+            font-size: .72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            color: var(--gray-300);
+            padding-top: 2px;
+        }
+
+        .detail-val {
+            font-size: .875rem;
+            color: var(--black);
+            line-height: 1.6;
+        }
+
+        .notes-input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid var(--gray-100);
+            border-radius: 9px;
+            font-family: 'Inter', sans-serif;
+            font-size: .875rem;
+            color: var(--black);
+            background: var(--off-white);
+            outline: none;
+            resize: vertical;
+            min-height: 80px;
+            margin-top: 4px;
+            transition: border-color .2s;
+        }
+
+        .notes-input:focus {
+            border-color: var(--primary);
+        }
+
+        .btn-save-detail {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 28px;
+            font-family: 'Inter', sans-serif;
+            font-size: .875rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity .2s;
+            margin-top: 16px;
+        }
+
+        .btn-save-detail:hover {
+            opacity: .88;
+        }
+
+        /* USERS TABLE */
+        .utable-wrap {
+            background: var(--white);
+            border: 1px solid var(--gray-50);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray-300);
+        }
+
+        .empty-state i {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 12px;
+            color: var(--gray-100);
+        }
+
+        @media (max-width: 1200px) {
+            .stats-row {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform .3s;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">Bantu<span>Desain</span><span class="sidebar-badge">Admin</span></div>
+        <nav class="sidebar-nav">
+            <button class="nav-item active" onclick="showSection('orders',this)"><i class="fas fa-list-check"></i> Semua
+                Order</button>
+            <button class="nav-item" onclick="showSection('users',this)"><i class="fas fa-users"></i> Pengguna</button>
+            <button class="nav-item" onclick="showSection('stats',this)"><i class="fas fa-chart-bar"></i>
+                Statistik</button>
+            <div class="nav-section-title">Sistem</div>
+            <a class="nav-item" href="index.html" target="_blank"><i class="fas fa-globe"></i> Lihat Website</a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-card">
+                <div class="user-av" id="adminAv">AD</div>
+                <div>
+                    <div class="user-name" id="adminName">Admin</div>
+                    <div class="user-role"><i class="fas fa-star" style="font-size:.6rem"></i> Administrator</div>
+                </div>
+                <button class="logout-btn" onclick="logout()" title="Logout"><i
+                        class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main">
+        <header class="topbar">
+            <div style="display:flex;align-items:center;gap:12px">
+                <span class="topbar-title" id="topbarTitle">Semua Order</span>
+            </div>
+            <div class="topbar-right">
+                <div class="topbar-tag"><i class="fas fa-circle" style="font-size:.5rem"></i> Admin Panel</div>
+            </div>
+        </header>
+
+        <div class="content" id="mainContent">
+            <!-- rendered by JS -->
+        </div>
+    </div>
+
+    <!-- DETAIL MODAL -->
+    <div class="modal-overlay" id="detailOverlay" onclick="if(event.target===this)closeDetail()">
+        <div class="modal">
+            <div class="modal-title">
+                <span>Detail Order</span>
+                <button class="modal-close" onclick="closeDetail()"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="detailBody"></div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+
+    <script>
+        let allOrders = [];
+        let allUsers = [];
+        let stats = {};
+        let currentFilter = 'all';
+        let currentSection = 'orders';
+
+        const statusLabel = { pending: 'Menunggu', in_progress: 'Berlangsung', review: 'Review', done: 'Selesai', cancelled: 'Dibatalkan' };
+
+        // ── TOAST ──
+        function showToast(msg, type = 'success') {
+            const t = document.getElementById('toast');
+            const icon = t.querySelector('i');
+            t.className = 'toast ' + type;
+            icon.className = type === 'success' ? 'fas fa-check-circle' : 'fas fa-exclamation-circle';
+            document.getElementById('toastMsg').textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        // ── ESCAPE ──
+        function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+        // ── INIT ──
+        async function init() {
+            try {
+                const sess = await fetch('api/session.php').then(r => r.json());
+                if (!sess.loggedIn || sess.role !== 'admin') { window.location.href = 'login.html'; return; }
+
+                document.getElementById('adminName').textContent = sess.name;
+                document.getElementById('adminAv').textContent = sess.name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+
+                await loadOrders();
+                await loadUsers();
+                renderOrders();
+            } catch (e) {
+                document.getElementById('mainContent').innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-triangle" style="color:var(--accent)"></i><div style="font-weight:700;color:var(--gray-500)">Tidak dapat terhubung ke server.</div><div style="font-size:.85rem;margin-top:6px">Pastikan XAMPP aktif dan database sudah diimport.</div></div>`;
+            }
+        }
+
+        // ── LOAD DATA ──
+        async function loadOrders() {
+            const d = await fetch('api/admin/orders.php').then(r => r.json());
+            allOrders = d.success ? d.data : [];
+            stats = d.stats || {};
+        }
+        async function loadUsers() {
+            const d = await fetch('api/admin/users.php').then(r => r.json());
+            allUsers = d.success ? d.data : [];
+        }
+
+        // ── RENDER ORDERS ──
+        function renderOrders(filter, search) {
+            filter = filter ?? currentFilter;
+            currentFilter = filter;
+
+            let orders = allOrders;
+            if (filter !== 'all') orders = orders.filter(o => o.status === filter);
+            if (search) orders = orders.filter(o => o.name.toLowerCase().includes(search) || o.client_name.toLowerCase().includes(search) || o.service_type.toLowerCase().includes(search));
+
+            const rows = orders.length ? orders.map(o => `
+        <tr>
+            <td><span style="font-size:.72rem;color:var(--gray-300)">#${o.id}</span></td>
+            <td>
+                <div class="client-info">
+                    <div class="name">${esc(o.client_name)}</div>
+                    <div class="email">${esc(o.client_email)}</div>
+                </div>
+            </td>
+            <td>
+                <div class="proj-info">
+                    <div class="pname">${esc(o.name)}</div>
+                    <div class="ptype">${esc(o.service_type)}</div>
+                </div>
+            </td>
+            <td class="budget-cell">${o.budget ? esc(o.budget) : '<span style="color:var(--gray-300);font-weight:400">—</span>'}</td>
+            <td><span class="badge ${o.status}">${statusLabel[o.status] || o.status}</span></td>
+            <td>
+                <select class="status-select" onchange="updateStatus(${o.id}, this.value)" data-id="${o.id}">
+                    <option value="pending"     ${o.status === 'pending' ? 'selected' : ''}>Menunggu</option>
+                    <option value="in_progress" ${o.status === 'in_progress' ? 'selected' : ''}>Berlangsung</option>
+                    <option value="review"      ${o.status === 'review' ? 'selected' : ''}>Review</option>
+                    <option value="done"        ${o.status === 'done' ? 'selected' : ''}>Selesai</option>
+                    <option value="cancelled"   ${o.status === 'cancelled' ? 'selected' : ''}>Dibatalkan</option>
+                </select>
+            </td>
+            <td style="font-size:.78rem;color:var(--gray-500)">${new Date(o.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: '2-digit' })}</td>
+            <td>
+                <button class="action-btn" onclick="openDetail(${o.id})" title="Detail"><i class="fas fa-eye"></i></button>
+            </td>
+        </tr>`).join('') : `<tr><td colspan="8"><div class="empty-state"><i class="fas fa-inbox"></i>Tidak ada order ditemukan</div></td></tr>`;
+
+            const filters = ['all', 'pending', 'in_progress', 'review', 'done', 'cancelled'];
+            const filterLabels = ['Semua', 'Menunggu', 'Berlangsung', 'Review', 'Selesai', 'Dibatalkan'];
+
+            document.getElementById('mainContent').innerHTML = `
+        <div class="stats-row">
+            <div class="scard c-total"><div class="scard-icon"><i class="fas fa-receipt"></i></div><div class="scard-num">${stats.total || 0}</div><div class="scard-lbl">Total Order</div></div>
+            <div class="scard c-pending"><div class="scard-icon"><i class="fas fa-clock"></i></div><div class="scard-num">${stats.pending || 0}</div><div class="scard-lbl">Menunggu</div></div>
+            <div class="scard c-progress"><div class="scard-icon"><i class="fas fa-hammer"></i></div><div class="scard-num">${stats.in_progress || 0}</div><div class="scard-lbl">Berlangsung</div></div>
+            <div class="scard c-review"><div class="scard-icon"><i class="fas fa-eye"></i></div><div class="scard-num">${stats.review || 0}</div><div class="scard-lbl">Review</div></div>
+            <div class="scard c-done"><div class="scard-icon"><i class="fas fa-check-circle"></i></div><div class="scard-num">${stats.done || 0}</div><div class="scard-lbl">Selesai</div></div>
+        </div>
+        <div class="filter-bar">
+            ${filters.map((f, i) => `<button class="filter-btn ${currentFilter === f ? 'active' : ''}" onclick="renderOrders('${f}')">${filterLabels[i]}</button>`).join('')}
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Cari order..." oninput="renderOrders('${currentFilter}', this.value.toLowerCase())" id="searchInput">
+            </div>
+        </div>
+        <div class="table-card">
+            <div class="table-header">
+                <span class="table-title">Daftar Order</span>
+                <span class="table-count">${orders.length} order ditemukan</span>
+            </div>
+            <div style="overflow-x:auto">
+                <table class="otable">
+                    <thead><tr>
+                        <th>#</th><th>Klien</th><th>Proyek</th><th>Budget</th><th>Status</th><th>Ubah Status</th><th>Tanggal</th><th></th>
+                    </tr></thead>
+                    <tbody>${rows}</tbody>
+                </table>
+            </div>
+        </div>`;
+        }
+
+        // ── UPDATE STATUS ──
+        async function updateStatus(id, status) {
+            try {
+                const res = await fetch('api/admin/update_status.php', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ project_id: id, status })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    // Update local data
+                    const idx = allOrders.findIndex(o => o.id == id);
+                    if (idx !== -1) {
+                        allOrders[idx].status = status;
+                        // Update stats
+                        Object.keys(stats).forEach(k => { if (k !== 'total') stats[k] = allOrders.filter(o => o.status === k).length; });
+                    }
+                    showToast('Status order #' + id + ' diperbarui ke: ' + statusLabel[status]);
+                    // Re-render badge in same row without full re-render
+                    const badge = document.querySelector(`[data-id="${id}"]`)?.closest('tr')?.querySelector('.badge');
+                    if (badge) { badge.className = 'badge ' + status; badge.lastChild.textContent = ' ' + (statusLabel[status] || status); }
+                } else {
+                    showToast(data.message || 'Gagal update status', 'error');
+                }
+            } catch (e) {
+                showToast('Koneksi ke server gagal', 'error');
+            }
+        }
+
+        // ── DETAIL MODAL ──
+        function openDetail(id) {
+            const o = allOrders.find(x => x.id == id);
+            if (!o) return;
+            document.getElementById('detailBody').innerHTML = `
+        <div class="detail-row"><span class="detail-label">ID Order</span><span class="detail-val">#${o.id}</span></div>
+        <div class="detail-row"><span class="detail-label">Klien</span><span class="detail-val">${esc(o.client_name)}<br><span style="color:var(--gray-500);font-size:.8rem">${esc(o.client_email)}</span>${o.client_phone ? `<br><span style="color:var(--gray-500);font-size:.8rem">${esc(o.client_phone)}</span>` : ''}</span></div>
+        <div class="detail-row"><span class="detail-label">Nama Proyek</span><span class="detail-val">${esc(o.name)}</span></div>
+        <div class="detail-row"><span class="detail-label">Layanan</span><span class="detail-val">${esc(o.service_type)}</span></div>
+        <div class="detail-row"><span class="detail-label">Budget</span><span class="detail-val" style="color:var(--primary);font-weight:600">${o.budget || '—'}</span></div>
+        <div class="detail-row"><span class="detail-label">Deskripsi</span><span class="detail-val">${esc(o.description) || 'Tidak ada deskripsi'}</span></div>
+        <div class="detail-row"><span class="detail-label">Status</span><span class="detail-val"><span class="badge ${o.status}">${statusLabel[o.status]}</span></span></div>
+        <div class="detail-row"><span class="detail-label">Dibuat</span><span class="detail-val">${new Date(o.created_at).toLocaleString('id-ID')}</span></div>
+        <div>
+            <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--gray-300);margin-bottom:6px">Catatan Admin</div>
+            <textarea class="notes-input" id="detailNotes" placeholder="Tambahkan catatan untuk klien...">${esc(o.notes || '')}</textarea>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:4px">
+            <select class="status-select" id="detailStatus">
+                <option value="pending"     ${o.status === 'pending' ? 'selected' : ''}>Menunggu</option>
+                <option value="in_progress" ${o.status === 'in_progress' ? 'selected' : ''}>Berlangsung</option>
+                <option value="review"      ${o.status === 'review' ? 'selected' : ''}>Review</option>
+                <option value="done"        ${o.status === 'done' ? 'selected' : ''}>Selesai</option>
+                <option value="cancelled"   ${o.status === 'cancelled' ? 'selected' : ''}>Dibatalkan</option>
+            </select>
+            <button class="btn-save-detail" onclick="saveDetail(${o.id})"><i class="fas fa-save"></i> Simpan</button>
+        </div>`;
+            document.getElementById('detailOverlay').classList.add('open');
+        }
+
+        async function saveDetail(id) {
+            const status = document.getElementById('detailStatus').value;
+            const notes = document.getElementById('detailNotes').value;
+            try {
+                const res = await fetch('api/admin/update_status.php', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ project_id: id, status, notes })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    const idx = allOrders.findIndex(o => o.id == id);
+                    if (idx !== -1) { allOrders[idx].status = status; allOrders[idx].notes = notes; }
+                    showToast('Perubahan disimpan!');
+                    closeDetail();
+                    renderOrders();
+                } else { showToast(data.message || 'Gagal simpan', 'error'); }
+            } catch (e) { showToast('Koneksi gagal', 'error'); }
+        }
+
+        function closeDetail() { document.getElementById('detailOverlay').classList.remove('open'); }
+
+        // ── USERS LIST ──
+        function renderUsers() {
+            const rows = allUsers.map(u => `
+        <tr>
+            <td><span style="font-size:.72rem;color:var(--gray-300)">#${u.id}</span></td>
+            <td style="font-weight:600">${esc(u.name)}</td>
+            <td style="font-size:.82rem;color:var(--gray-500)">${esc(u.email)}</td>
+            <td style="font-size:.82rem;color:var(--gray-500)">${u.phone || '—'}</td>
+            <td><span class="badge ${u.role === 'admin' ? 'review' : 'in_progress'}">${u.role === 'admin' ? 'Admin' : 'Klien'}</span></td>
+            <td style="font-size:.78rem;color:var(--gray-500)">${new Date(u.created_at).toLocaleDateString('id-ID')}</td>
+        </tr>`).join('');
+
+            document.getElementById('mainContent').innerHTML = `
+        <div class="table-card">
+            <div class="table-header"><span class="table-title">Daftar Pengguna</span><span class="table-count">${allUsers.length} pengguna</span></div>
+            <div style="overflow-x:auto">
+                <table class="otable">
+                    <thead><tr><th>#</th><th>Nama</th><th>Email</th><th>Telepon</th><th>Role</th><th>Bergabung</th></tr></thead>
+                    <tbody>${rows}</tbody>
+                </table>
+            </div>
+        </div>`;
+        }
+
+        // ── STATS PAGE ──
+        function renderStats() {
+            const byService = {};
+            allOrders.forEach(o => { byService[o.service_type] = (byService[o.service_type] || 0) + 1; });
+            const serviceRows = Object.entries(byService).sort((a, b) => b[1] - a[1]).map(([s, c]) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--gray-50)">
+            <span style="font-size:.875rem;font-weight:600">${esc(s)}</span>
+            <span style="font-size:.875rem;color:var(--primary);font-weight:700">${c} order</span>
+        </div>`).join('') || '<div style="color:var(--gray-300);text-align:center;padding:20px">Belum ada data</div>';
+
+            const totalRev = allOrders.filter(o => o.status === 'done').reduce((sum, o) => {
+                const num = parseFloat((o.budget || '0').replace(/[^0-9]/g, '')) || 0; return sum + num;
+            }, 0);
+
+            document.getElementById('mainContent').innerHTML = `
+        <div class="stats-row" style="grid-template-columns:repeat(3,1fr)">
+            <div class="scard c-total"><div class="scard-icon"><i class="fas fa-receipt"></i></div><div class="scard-num">${allOrders.length}</div><div class="scard-lbl">Total Order</div></div>
+            <div class="scard c-done"><div class="scard-icon"><i class="fas fa-users"></i></div><div class="scard-num">${allUsers.filter(u => u.role === 'client').length}</div><div class="scard-lbl">Total Klien</div></div>
+            <div class="scard c-progress"><div class="scard-icon"><i class="fas fa-percentage"></i></div><div class="scard-num">${allOrders.length ? Math.round(allOrders.filter(o => o.status === 'done').length / allOrders.length * 100) : 0}%</div><div class="scard-lbl">Completion Rate</div></div>
+        </div>
+        <div style="background:var(--white);border:1px solid var(--gray-50);border-radius:14px;padding:24px;max-width:480px">
+            <div style="font-size:.9rem;font-weight:700;margin-bottom:16px">Order per Layanan</div>
+            ${serviceRows}
+        </div>`;
+        }
+
+        // ── NAV ──
+        function showSection(name, el) {
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            if (el) el.classList.add('active');
+            const titles = { orders: 'Semua Order', users: 'Pengguna', stats: 'Statistik' };
+            document.getElementById('topbarTitle').textContent = titles[name] || '';
+            currentSection = name;
+            if (name === 'orders') renderOrders();
+            else if (name === 'users') renderUsers();
+            else if (name === 'stats') renderStats();
+        }
+
+        // ── LOGOUT ──
+        async function logout() {
+            await fetch('api/logout.php', { method: 'POST' });
+            window.location.href = 'login.html';
+        }
+
+        init();
+    </script>
+</body>
+
+</html>

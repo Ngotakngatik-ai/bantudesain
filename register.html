@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar — Bantu Desain</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary: #1E6B2E;
+            --primary-dark: #143d1e;
+            --primary-light: #4FA065;
+            --accent: #FFBA00;
+            --accent-light: #FFF4C2;
+            --white: #fff;
+            --off-white: #f7faf7;
+            --gray-100: #e8f0e9;
+            --gray-300: #a8c0aa;
+            --gray-500: #5a7a5c;
+            --gray-700: #2d4a2f;
+            --black: #111a13;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--white);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* RIGHT form comes first on mobile */
+        .panel-right {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 48px;
+            background: var(--white);
+            overflow-y: auto;
+        }
+
+        .panel-left {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1a5225 60%, #0f3016 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 48px;
+            position: relative;
+            overflow: hidden;
+            order: 2;
+        }
+
+        .panel-left::before {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            right: -80px;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(255, 186, 0, .15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .panel-left::after {
+            content: '';
+            position: absolute;
+            top: -60px;
+            left: -60px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(79, 160, 101, .2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .panel-left-inner {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 360px;
+        }
+
+        .panel-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 40px;
+            letter-spacing: -0.02em;
+        }
+
+        .panel-logo span {
+            color: var(--accent);
+        }
+
+        .panel-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.2;
+            margin-bottom: 16px;
+            letter-spacing: -0.03em;
+        }
+
+        .panel-title span {
+            color: var(--accent);
+        }
+
+        .panel-desc {
+            font-size: .875rem;
+            color: rgba(255, 255, 255, .6);
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .steps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            text-align: left;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .step-num {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: var(--accent);
+            color: var(--black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .8rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            padding-top: 2px;
+        }
+
+        .step-title {
+            font-size: .875rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .step-desc {
+            font-size: .78rem;
+            color: rgba(255, 255, 255, .55);
+            margin-top: 3px;
+        }
+
+        /* form */
+        .form-wrap {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .form-header {
+            margin-bottom: 28px;
+        }
+
+        .form-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--black);
+            letter-spacing: -0.03em;
+            margin-bottom: 6px;
+        }
+
+        .form-subtitle {
+            font-size: .875rem;
+            color: var(--gray-500);
+        }
+
+        .form-subtitle a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .form-subtitle a:hover {
+            text-decoration: underline;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: .78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            color: var(--gray-500);
+            margin-bottom: 7px;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-300);
+            font-size: .85rem;
+            pointer-events: none;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 14px 12px 40px;
+            border: 1.5px solid var(--gray-100);
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: .88rem;
+            color: var(--black);
+            background: var(--off-white);
+            outline: none;
+            transition: border-color .2s, background .2s;
+        }
+
+        .form-input::placeholder {
+            color: var(--gray-300);
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            background: var(--white);
+        }
+
+        .form-hint {
+            font-size: .72rem;
+            color: var(--gray-300);
+            margin-top: 5px;
+        }
+
+        /* password strength */
+        .strength-bar {
+            display: flex;
+            gap: 4px;
+            margin-top: 8px;
+        }
+
+        .strength-seg {
+            flex: 1;
+            height: 3px;
+            border-radius: 2px;
+            background: var(--gray-100);
+            transition: background .3s;
+        }
+
+        .strength-seg.weak {
+            background: #f87171;
+        }
+
+        .strength-seg.medium {
+            background: var(--accent);
+        }
+
+        .strength-seg.strong {
+            background: var(--primary-light);
+        }
+
+        .terms-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .terms-row input {
+            accent-color: var(--primary);
+            width: 15px;
+            height: 15px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .terms-row label {
+            font-size: .82rem;
+            color: var(--gray-500);
+            line-height: 1.5;
+        }
+
+        .terms-row a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .btn-register {
+            width: 100%;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            padding: 14px;
+            font-family: 'Inter', sans-serif;
+            font-size: .9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity .2s, transform .2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-register:hover {
+            opacity: .88;
+            transform: translateY(-1px);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--gray-100);
+        }
+
+        .divider span {
+            font-size: .78rem;
+            color: var(--gray-300);
+            white-space: nowrap;
+        }
+
+        .social-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn-social {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1.5px solid var(--gray-100);
+            background: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: .85rem;
+            font-weight: 600;
+            color: var(--gray-700);
+            cursor: pointer;
+            transition: border-color .2s, background .2s;
+        }
+
+        .btn-social:hover {
+            border-color: var(--gray-300);
+            background: var(--off-white);
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: .85rem;
+            font-weight: 500;
+            margin-bottom: 16px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert.error {
+            background: #fff0f0;
+            border: 1px solid #ffd0d0;
+            color: #c0392b;
+            display: flex;
+        }
+
+        .alert.success {
+            background: var(--accent-light);
+            border: 1px solid #ffe066;
+            color: var(--primary);
+            display: flex;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            font-size: .8rem;
+            color: var(--gray-300);
+            text-decoration: none;
+            transition: color .2s;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+        }
+
+        .back-link i {
+            margin-right: 6px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                grid-template-columns: 1fr;
+            }
+
+            .panel-left {
+                display: none;
+            }
+
+            .panel-right {
+                padding: 40px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- FORM (left on screen) -->
+    <div class="panel-right">
+        <div class="form-wrap">
+            <div class="form-header">
+                <h1 class="form-title">Buat Akun Gratis</h1>
+                <p class="form-subtitle">Sudah punya akun? <a href="login.html">Masuk di sini →</a></p>
+            </div>
+
+            <div class="alert" id="alertBox">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="alertMsg"></span>
+            </div>
+
+            <form id="regForm">
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label class="form-label">Nama Depan</label>
+                        <div class="input-wrap">
+                            <i class="fas fa-user input-icon"></i>
+                            <input type="text" id="firstName" class="form-input" placeholder="Budi" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Nama Belakang</label>
+                        <div class="input-wrap">
+                            <i class="fas fa-user input-icon"></i>
+                            <input type="text" id="lastName" class="form-input" placeholder="Santoso">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <div class="input-wrap">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" id="regEmail" class="form-input" placeholder="email@contoh.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Nomor Telepon</label>
+                    <div class="input-wrap">
+                        <i class="fas fa-phone input-icon"></i>
+                        <input type="tel" id="regPhone" class="form-input" placeholder="08123456789">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <div class="input-wrap">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" id="regPass" class="form-input" placeholder="Min 8 karakter" required
+                            oninput="checkStrength(this.value)">
+                    </div>
+                    <div class="strength-bar">
+                        <div class="strength-seg" id="s1"></div>
+                        <div class="strength-seg" id="s2"></div>
+                        <div class="strength-seg" id="s3"></div>
+                        <div class="strength-seg" id="s4"></div>
+                    </div>
+                    <div class="form-hint" id="strengthText">Minimal 8 karakter</div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Konfirmasi Password</label>
+                    <div class="input-wrap">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" id="regPassConfirm" class="form-input" placeholder="Ulangi password"
+                            required>
+                    </div>
+                </div>
+                <div class="terms-row">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">Saya setuju dengan <a href="#">Syarat & Ketentuan</a> dan <a href="#">Kebijakan
+                            Privasi</a> Bantu Desain</label>
+                </div>
+                <button type="submit" class="btn-register">
+                    <i class="fas fa-user-plus"></i> Daftar Sekarang
+                </button>
+            </form>
+
+            <div class="divider"><span>Atau daftar dengan</span></div>
+            <div class="social-row">
+                <button class="btn-social"><i class="fab fa-google" style="color:#EA4335"></i> Google</button>
+                <button class="btn-social"><i class="fab fa-facebook" style="color:#1877F2"></i> Facebook</button>
+            </div>
+            <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i>Kembali ke beranda</a>
+        </div>
+    </div>
+
+    <!-- RIGHT panel (decorative) -->
+    <div class="panel-left">
+        <div class="panel-left-inner">
+            <div class="panel-logo">Bantu<span>Desain</span></div>
+            <h2 class="panel-title">Bergabung & Mulai <span>Berkarya</span></h2>
+            <p class="panel-desc">Daftar gratis dan dapatkan akses ke ratusan designer profesional siap membantu bisnis
+                Anda.</p>
+            <div class="steps-list">
+                <div class="step-item">
+                    <div class="step-num">1</div>
+                    <div class="step-content">
+                        <div class="step-title">Buat Akun</div>
+                        <div class="step-desc">Daftar gratis dalam 1 menit</div>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">2</div>
+                    <div class="step-content">
+                        <div class="step-title">Submit Project Brief</div>
+                        <div class="step-desc">Ceritakan kebutuhan desain Anda</div>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">3</div>
+                    <div class="step-content">
+                        <div class="step-title">Terima Hasil Terbaik</div>
+                        <div class="step-desc">Designer kami mengerjakan proyek Anda</div>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">4</div>
+                    <div class="step-content">
+                        <div class="step-title">Revisi & Selesai</div>
+                        <div class="step-desc">Revisi gratis hingga puas</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function checkStrength(val) {
+            const segs = [document.getElementById('s1'), document.getElementById('s2'), document.getElementById('s3'), document.getElementById('s4')];
+            const txt = document.getElementById('strengthText');
+            segs.forEach(s => { s.className = 'strength-seg'; });
+            if (!val) { txt.textContent = 'Minimal 8 karakter'; return; }
+            let score = 0;
+            if (val.length >= 8) score++;
+            if (/[A-Z]/.test(val)) score++;
+            if (/[0-9]/.test(val)) score++;
+            if (/[^A-Za-z0-9]/.test(val)) score++;
+            const labels = ['', 'Lemah', 'Sedang', 'Kuat', 'Sangat Kuat'];
+            const cls = ['', 'weak', 'medium', 'strong', 'strong'];
+            for (let i = 0; i < score; i++) segs[i].classList.add(cls[score]);
+            txt.textContent = 'Kekuatan: ' + (labels[score] || 'Lemah');
+        }
+
+        document.getElementById('regForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const pass = document.getElementById('regPass').value;
+            const confirm = document.getElementById('regPassConfirm').value;
+            const alertBox = document.getElementById('alertBox');
+            const alertMsg = document.getElementById('alertMsg');
+            const btn = this.querySelector('button[type=submit]');
+            const origHTML = btn.innerHTML;
+
+            if (pass !== confirm) {
+                alertBox.className = 'alert error'; alertMsg.textContent = 'Password tidak cocok!'; return;
+            }
+            if (pass.length < 8) {
+                alertBox.className = 'alert error'; alertMsg.textContent = 'Password minimal 8 karakter!'; return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mendaftarkan...';
+
+            try {
+                const res = await fetch('api/register.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: `${firstName} ${lastName}`.trim(),
+                        email, password: pass,
+                        phone: document.getElementById('regPhone').value.trim()
+                    })
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    alertBox.className = 'alert success';
+                    alertMsg.textContent = 'Akun berhasil dibuat! Mengalihkan ke dashboard...';
+                    setTimeout(() => { window.location.href = data.redirect; }, 1000);
+                } else {
+                    alertBox.className = 'alert error';
+                    alertMsg.textContent = data.message || 'Terjadi kesalahan.';
+                    btn.disabled = false; btn.innerHTML = origHTML;
+                }
+            } catch (err) {
+                alertBox.className = 'alert error';
+                alertMsg.textContent = 'Gagal terhubung ke server. Pastikan XAMPP aktif.';
+                btn.disabled = false; btn.innerHTML = origHTML;
+            }
+        });
+    </script>
+</body>
+
+</html>
